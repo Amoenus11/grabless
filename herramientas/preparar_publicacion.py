@@ -18,7 +18,7 @@ DESTINO = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAI
 
 INCLUIR = ["acciones.py", "cerebro.py", "comprension.py", "config.py", "experto.py", "indicador.py",
            "juego2048.py", "main.py", "recursos.py", "registro.py", "revisar.py", "router.py", "tokens.py",
-           "voz.py", "textos.py", "ingles.py", "comparar_stt.py", "iniciar.bat", "instalar.bat", "instalador.pyw", "grabless.pyw", "herramientas/lanzador.cs", "herramientas/compilar_lanzador.bat", "requirements.txt", ".gitignore",
+           "voz.py", "textos.py", "ingles.py", "comparar_stt.py", "iniciar.bat", "instalar.bat", "instalador.pyw", "grabless.pyw", "herramientas/lanzador.cs", "herramientas/compilar_lanzador.bat", "requirements.txt", ".gitignore", ".gitattributes",
            "README.md", "README.es.md", "SECURITY.md", "LICENSE", "NOTICE",
            "docs/index.html", "docs/.nojekyll", "docs/logo.svg", "docs/logo.png", "docs/favicon.png",
            "docs/grabless.ico", "docs/diagrama_es.svg", "docs/diagrama_en.svg", "docs/demo.mp4",
