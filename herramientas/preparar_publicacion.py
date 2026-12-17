@@ -24,7 +24,9 @@ INCLUIR = ["acciones.py", "cerebro.py", "comprension.py", "config.py", "experto.
            "docs/grabless.ico", "docs/diagrama_es.svg", "docs/diagrama_en.svg", "docs/demo.mp4",
            "docs/demo_en.mp4", "docs/demo_portada.jpg", "docs/demo_en_portada.jpg",
            "herramientas/preparar_publicacion.py", "herramientas/logo.py", "herramientas/diagrama.py",
-           "herramientas/video_demo.py"]
+           "herramientas/video_demo.py", "herramientas/narracion.py", "herramientas/tarjeta_social.py",
+           "docs/social/grabless_es.png", "docs/social/grabless_en.png", "docs/social/grabless_github.png",
+           "docs/social/grabless_es_cuadrado.png", "docs/social/grabless_en_cuadrado.png"]
 
 # Imágenes y vídeos: se revisan sus bytes en busca de rutas de usuario y textos privados (metadatos).
 BINARIOS = {".png", ".jpg", ".ico", ".mp4"}
