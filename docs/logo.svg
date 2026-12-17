@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Grabless">
+  <title>Grabless</title>
+  <rect x="0.5" y="0.5" width="99" height="99" rx="24" fill="#ffffff" stroke="#e3e6eb"/>
+  <rect x="10" y="32" width="80" height="36" rx="18" fill="#111111"/>
+  <path d="M37.5 44.5A8.5 8.5 0 1 0 39.4 51.5H32" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#58a6ff"><rect x="47" y="45" width="4.5" height="10" rx="2.25"/><rect x="55" y="41" width="4.5" height="18" rx="2.25"/><rect x="63" y="44" width="4.5" height="12" rx="2.25"/></g>
+  <circle cx="78" cy="50" r="5.5" fill="#3fb950"/>
+</svg>

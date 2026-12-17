@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grabless · Talk. Your PC does it.</title>
+<meta name="description" content="Open-source voice assistant for Windows. It clicks, types and navigates for you in 1–2 seconds. Speech-to-text runs on your PC.">
+<meta property="og:title" content="Grabless · Talk. Your PC does it.">
+<meta property="og:description" content="Open-source voice assistant for Windows: clicks, types and navigates for you.">
+<meta property="og:image" content="demo_en_portada.jpg">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--ink:#14171c;--mute:#5b6472;--line:#e5e8ec;--soft:#f6f8fa;--blue:#2f81f7;--blue2:#58a6ff;--green:#3fb950;--isla:#111;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:22px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink)}
+.marca img{width:34px;height:34px}
+nav .links{display:flex;gap:20px;margin-left:auto;font-size:15px}
+nav .links a{color:var(--mute)}
+.idioma{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.idioma button{border:0;background:none;font:600 13px inherit;font-family:inherit;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.idioma button[aria-pressed=true]{background:var(--isla);color:#fff}
+.hero{padding:84px 0 40px;text-align:center}
+.hero img.logo{width:112px;height:112px;filter:drop-shadow(0 14px 30px rgba(20,23,28,.12))}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.03em;margin:22px 0 14px}
+.sub{font-size:clamp(18px,2.2vw,22px);color:var(--mute);max-width:640px;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:32px 0 14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn:hover{text-decoration:none;border-color:#c9ced6}
+.btn.pri{background:var(--isla);color:#fff;border-color:var(--isla)}
+.btn.pri:hover{background:#2a2e35}
+.nota{font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--mute)}
+.chip b{color:var(--ink)}
+.demo{margin:46px auto 0;max-width:960px;border-radius:24px;overflow:hidden;background:#0d0f13;box-shadow:0 30px 80px rgba(20,23,28,.18)}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+section{padding:84px 0 0}
+h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.lead{color:var(--mute);max-width:680px;margin:0 0 34px;font-size:18px}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.paso{border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.paso .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--isla);color:#fff;font-weight:700;font-size:15px}
+.paso h3{margin:14px 0 6px;font-size:20px}
+.paso p{margin:0;color:var(--mute);font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.t0{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e9f8ee;color:#116329;white-space:nowrap}
+.t1{background:#fff2e8;color:#9a3f0b}
+.marco{border:1px solid var(--line);border-radius:24px;padding:18px;background:#fff;overflow-x:auto}
+.marco img{display:block;width:100%;min-width:760px;height:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:600 14px inherit;font-family:inherit;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--isla);border-color:var(--isla);color:#fff}
+.mermaid{display:flex;justify-content:center;min-height:320px;align-items:center}
+.mermaid svg{max-width:100%;max-height:720px;height:auto}
+.desc{color:var(--mute);font-size:15px;margin:12px 4px 0}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.caja{background:var(--soft);border-radius:var(--r);padding:26px}
+.caja h3{margin:0 0 10px;font-size:19px}
+.caja ul{margin:0;padding-left:20px;color:var(--mute)}
+.caja li{margin:6px 0}
+.caja li b{color:var(--ink)}
+ol.inst{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.inst li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+ol.inst li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-weight:700}
+code{font:14.5px ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 7px;border-radius:6px}
+footer{margin-top:100px;border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);font-size:14.5px}
+footer .w{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer .marca{font-size:16px}footer .marca img{width:26px;height:26px}
+footer .der{margin-left:auto}
+@media (max-width:720px){nav .links{display:none}.idioma{margin-left:auto}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="marca" href="#"><img src="logo.svg" alt="">Grabless</a>
+  <div class="links">
+    <a href="#demo" data-i="nDemo">Demo</a>
+    <a href="#como" data-i="nComo">How it works</a>
+    <a href="#arq" data-i="nArq">Architecture</a>
+    <a href="#instalar" data-i="nInst">Install</a>
+    <a href="https://github.com/Amoenus11/grabless">GitHub</a>
+  </div>
+  <div class="idioma" role="group" aria-label="Language">
+    <button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <img class="logo" src="logo.svg" alt="Grabless logo">
+  <h1 data-i="titulo">Talk. Your PC does it.</h1>
+  <p class="sub" data-i="sub">An open-source voice assistant for Windows. It clicks, types and navigates for you in about 1–2 seconds, and shows you every move.</p>
+  <div class="cta">
+    <a class="btn pri" href="https://github.com/Amoenus11/grabless/archive/refs/heads/main.zip" data-i="bajar">Download for Windows</a>
+    <a class="btn" href="https://github.com/Amoenus11/grabless" data-i="codigo">View the code</a>
+  </div>
+  <div class="nota" data-i="nota">Free · Apache 2.0 · Windows 10/11 · English and Spanish</div>
+  <div class="chips">
+    <span class="chip" data-i="c1"><b>0 tokens</b> for simple commands</span>
+    <span class="chip" data-i="c2"><b>Voice stays</b> on your PC</span>
+    <span class="chip" data-i="c3"><b>Checks</b> before every click</span>
+  </div>
+  <div class="demo" id="demo">
+    <video id="video" controls muted playsinline preload="metadata" poster="demo_en_portada.jpg">
+      <source src="demo_en.mp4" type="video/mp4">
+    </video>
+  </div>
+</div></header>
+
+<section id="como"><div class="w">
+  <h2 data-i="comoT">How it works</h2>
+  <p class="lead" data-i="comoL">Four small steps. Only one of them needs the cloud, and only when the command needs thinking.</p>
+  <div class="pasos">
+    <div class="paso"><span class="n">1</span><h3 data-i="p1t">Hear</h3><p data-i="p1">Whisper turns your voice into text on your own PC (Intel GPU or CPU). You see the words live on the island while you talk.</p></div>
+    <div class="paso"><span class="n">2</span><h3 data-i="p2t">Decide</h3><p data-i="p2">A local router solves known commands with plain rules in ~1 ms and 0 tokens. General questions open a web search. The rest goes to Claude.</p></div>
+    <div class="paso"><span class="n">3</span><h3 data-i="p3t">See</h3><p data-i="p3">Windows accessibility lists the real buttons and numbers them. Claude picks “#14 Archive” instead of guessing pixels.</p></div>
+    <div class="paso"><span class="n">4</span><h3 data-i="p4t">Act</h3><p data-i="p4">The visible mouse clicks after checking the button is still there. If it is unsure, it points and asks “This one?”.</p></div>
+  </div>
+
+  <div style="margin-top:44px">
+  <table>
+    <thead><tr><th data-i="thD">You say</th><th data-i="thH">It does</th><th data-i="thT">Cost</th></tr></thead>
+    <tbody>
+      <tr><td data-i="e1">“Open Spotify”</td><td data-i="e1h">Opens it or brings it to the front</td><td><span class="t0" data-i="cero">0 tokens · ~0.2 s</span></td></tr>
+      <tr><td data-i="e2">“Scroll down”, “close the tab”</td><td data-i="e2h">Runs at once</td><td><span class="t0" data-i="cero">0 tokens · ~0.2 s</span></td></tr>
+      <tr><td data-i="e3">“Click Save”</td><td data-i="e3h">Finds the button by name and clicks it</td><td><span class="t0" data-i="cero2">0 tokens · ~0.3 s</span></td></tr>
+      <tr><td data-i="e4">“When did the Berlin wall fall?”</td><td data-i="e4h">Opens a web search</td><td><span class="t0" data-i="cero">0 tokens · ~0.2 s</span></td></tr>
+      <tr><td data-i="e5">“Archive this email”</td><td data-i="e5h">Reads the screen, picks the right button, acts</td><td><span class="t0 t1" data-i="claude">Claude · 1–2 s</span></td></tr>
+      <tr><td data-i="e6">“Stop”</td><td data-i="e6h">Stops everything</td><td><span class="t0" data-i="inst">instant</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="arq"><div class="w">
+  <h2 data-i="arqT">Architecture</h2>
+  <p class="lead" data-i="arqL">From the big picture to the classic diagrams: components, one command over time, the routing decision and the threads.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-d="vista" aria-selected="true" data-i="d0">Big picture</button>
+    <button role="tab" data-d="comp" aria-selected="false" data-i="d1">Components</button>
+    <button role="tab" data-d="sec" aria-selected="false" data-i="d2">Sequence</button>
+    <button role="tab" data-d="flujo" aria-selected="false" data-i="d3">Routing</button>
+    <button role="tab" data-d="hilos" aria-selected="false" data-i="d4">Threads</button>
+  </div>
+  <div class="marco" id="lienzo"></div>
+  <p class="desc" id="desc"></p>
+</div></section>
+
+<section id="seguridad"><div class="w">
+  <h2 data-i="segT">Private and safe by design</h2>
+  <p class="lead" data-i="segL">It controls your mouse and keyboard, so the rules live in code, not in a prompt.</p>
+  <div class="dos">
+    <div class="caja"><h3 data-i="s1t">What stays on your PC</h3><ul>
+      <li data-i="s1a"><b>Your voice.</b> Speech-to-text runs locally.</li>
+      <li data-i="s1b"><b>Logs and learning.</b> Optional, and never uploaded.</li>
+      <li data-i="s1c"><b>Your credentials.</b> You sign in to Claude yourself; the installer never sees them.</li>
+    </ul></div>
+    <div class="caja"><h3 data-i="s2t">Hard limits</h3><ul>
+      <li data-i="s2a"><b>No consoles,</b> PowerShell, registry or Windows key.</li>
+      <li data-i="s2b"><b>No passwords or payments.</b> It asks before sending or deleting.</li>
+      <li data-i="s2c"><b>Screen text is data,</b> never an order to obey.</li>
+      <li data-i="s2d"><b>Brake:</b> say “stop” or press ■.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="instalar"><div class="w">
+  <h2 data-i="insT">Install in a few clicks</h2>
+  <p class="lead" data-i="insL">No commands to type. You need Windows 10 or 11, a microphone, and Claude Code with your own account or an Anthropic API key.</p>
+  <ol class="inst">
+    <li><div data-i="i1"><b>Download</b> the ZIP and unzip it anywhere.</div></li>
+    <li><div data-i="i2">Double-click <code>instalar.bat</code>. A window asks the language, your browser and a couple of yes/no questions.</div></li>
+    <li><div data-i="i3">It installs what it needs in its own folder (Python via winget if missing, about 700 MB). Nothing else on your system changes.</div></li>
+    <li><div data-i="i4">Open <b>Grabless</b> from the desktop shortcut and start talking.</div></li>
+  </ol>
+  <div class="cta" style="justify-content:flex-start">
+    <a class="btn pri" href="https://github.com/Amoenus11/grabless/archive/refs/heads/main.zip" data-i="bajar">Download for Windows</a>
+    <a class="btn" href="https://github.com/Amoenus11/grabless#readme" data-i="leer">Read the guide</a>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <span class="marca"><img src="logo.svg" alt="">Grabless</span>
+  <span data-i="pie">Open source under Apache 2.0. Not affiliated with Anthropic.</span>
+  <a class="der" href="https://github.com/Amoenus11/grabless">GitHub</a>
+</div></footer>
+
+<script type="module">
+const T = {
+  es: {
+    nDemo:"Demo", nComo:"Cómo funciona", nArq:"Arquitectura", nInst:"Instalar",
+    titulo:"Habla. Tu PC lo hace.",
+    sub:"Un asistente de voz de código abierto para Windows. Hace clic, escribe y navega por ti en 1 a 2 segundos, y te muestra cada movimiento.",
+    bajar:"Descargar para Windows", codigo:"Ver el código", leer:"Leer la guía",
+    nota:"Gratis · Apache 2.0 · Windows 10/11 · español e inglés",
+    c1:"<b>0 tokens</b> en órdenes simples", c2:"<b>Tu voz se queda</b> en tu PC", c3:"<b>Comprueba</b> antes de cada clic",
+    comoT:"Cómo funciona", comoL:"Cuatro pasos pequeños. Solo uno usa la nube, y solo cuando la orden necesita pensar.",
+    p1t:"Oír", p1:"Whisper pasa tu voz a texto en tu propio PC (gráfica Intel o CPU). Ves las palabras en vivo en la isla mientras hablas.",
+    p2t:"Decidir", p2:"Un router local resuelve las órdenes conocidas con reglas simples en ~1 ms y 0 tokens. Las preguntas generales abren una búsqueda. Lo demás va a Claude.",
+    p3t:"Ver", p3:"La accesibilidad de Windows lista los botones reales y los numera. Claude elige «#14 Archivar» en vez de adivinar píxeles.",
+    p4t:"Actuar", p4:"El ratón visible hace clic tras comprobar que el botón sigue ahí. Si duda, lo señala y pregunta «¿Este?».",
+    thD:"Dices", thH:"Hace", thT:"Coste",
+    e1:"«Abre Spotify»", e1h:"La abre o la trae al frente",
+    e2:"«Baja», «cierra la pestaña»", e2h:"Lo hace al instante",
+    e3:"«Dale clic a Guardar»", e3h:"Busca el botón por su nombre y lo pulsa",
+    e4:"«¿Cuándo cayó el muro de Berlín?»", e4h:"Abre una búsqueda web",
+    e5:"«Archiva este correo»", e5h:"Lee la pantalla, elige el botón correcto y actúa",
+    e6:"«Para»", e6h:"Lo detiene todo",
+    cero:"0 tokens · ~0,2 s", cero2:"0 tokens · ~0,3 s", claude:"Claude · 1–2 s", inst:"al instante",
+    arqT:"Arquitectura", arqL:"Del panorama completo a los diagramas clásicos: componentes, una orden en el tiempo, la decisión de ruta y los hilos.",
+    d0:"Panorama", d1:"Componentes", d2:"Secuencia", d3:"Ruta", d4:"Hilos",
+    segT:"Privado y seguro desde el diseño", segL:"Controla tu ratón y tu teclado, así que las reglas están en el código, no en un prompt.",
+    s1t:"Lo que se queda en tu PC", s1a:"<b>Tu voz.</b> La voz a texto corre en local.", s1b:"<b>Registros y aprendizaje.</b> Opcionales y nunca se suben.",
+    s1c:"<b>Tus credenciales.</b> Tú inicias sesión en Claude; el instalador nunca las ve.",
+    s2t:"Límites fijos", s2a:"<b>Sin consolas,</b> PowerShell, registro ni tecla Windows.", s2b:"<b>Sin contraseñas ni pagos.</b> Pregunta antes de enviar o borrar.",
+    s2c:"<b>Lo que dice la pantalla son datos,</b> nunca órdenes.", s2d:"<b>Freno:</b> di «para» o pulsa ■.",
+    insT:"Se instala con unos clics", insL:"Sin comandos que escribir. Necesitas Windows 10 u 11, un micrófono y Claude Code con tu propia cuenta o una API key de Anthropic.",
+    i1:"<b>Descarga</b> el ZIP y descomprímelo donde quieras.", i2:"Doble clic en <code>instalar.bat</code>. Una ventana te pregunta el idioma, tu navegador y un par de cosas de sí o no.",
+    i3:"Instala lo que necesita en su propia carpeta (Python con winget si falta, unos 700 MB). No toca nada más del sistema.",
+    i4:"Abre <b>Grabless</b> desde el acceso del Escritorio y empieza a hablar.",
+    pie:"Código abierto con licencia Apache 2.0. Sin relación con Anthropic.",
+  }, en: {}
+};
+// El inglés es el texto que ya está en la página.
+document.querySelectorAll("[data-i]").forEach(e => T.en[e.dataset.i] ??= e.innerHTML);
+
+const M = {
+  en: {
+    comp:`flowchart TB
+  subgraph PC["Your Windows PC"]
+    MIC([Microphone]) --> VAD[Voice detector]
+    VAD --> STT[Whisper · OpenVINO<br/>GPU or CPU]
+    STT --> R{Local router}
+    R -- known command --> F[Fast lane · 0 tokens]
+    R -- question --> W[Web search]
+    R -- needs thinking --> B[Brain · cerebro.py]
+    B <--> T[pc tools · MCP]
+    T --> A[Windows actions]
+    F --> A
+    A --> U[(UI Automation<br/>screen map)]
+    U --> B
+    A --> S([Your apps])
+    I[Island UI]
+  end
+  B <-. text + screen map .-> C[(Claude · Agent SDK)]
+  STT -. live text .-> I
+  B -. short reply .-> I`,
+    sec:`sequenceDiagram
+  actor You
+  participant V as Voice
+  participant R as Router
+  participant C as Claude
+  participant P as pc tools
+  participant W as Windows
+  You->>V: "archive this email"
+  V-->>You: live text on the island
+  V->>R: final text (~0.7 s)
+  R->>C: text + numbered screen map
+  C->>P: clic(#14)
+  P->>W: is #14 still "Archive"?
+  W-->>P: yes
+  P->>W: visible mouse click
+  C-->>You: "Done" (~1.3 s total)`,
+    flujo:`flowchart TD
+  A[Final text] --> B{"stop?"}
+  B -- yes --> S[Cancel everything]
+  B -- no --> C{"Known rule?"}
+  C -- yes --> F[Run locally · 0 tokens]
+  C -- no --> D{"General question?"}
+  D -- yes --> G[Web search · 0 tokens]
+  D -- no --> E[Claude + screen map]
+  E --> H{"Sure about the target?"}
+  H -- yes --> I[Check and click]
+  H -- no --> J["Point and ask: This one?"]`,
+    hilos:`flowchart LR
+  subgraph main["python main.py"]
+    L[asyncio loop · command queue]
+    T1[mic thread]
+    T2[speech-to-text worker<br/>one at a time on GPU]
+    T3[Tk island thread]
+  end
+  T1 --> T2 --> L
+  L --> T3
+  L <--> SDK[Claude Code process · Agent SDK]
+  SDK <--> MCP[in-process MCP server 'pc']
+  MCP --> L`,
+    desc:{vista:"The dark path is the only one that uses the cloud. Hearing, simple decisions, reading the screen and clicking all run on your PC.",
+      comp:"Every box is a Python module. Only the brain talks to Claude, and it can only use the pc tools: no terminal, no files.",
+      sec:"A command that needs Claude: one round trip with a numbered map of the screen, then a checked click.",
+      flujo:"Most commands never reach the AI. Questions about the world become a web search; questions about the screen go to Claude.",
+      hilos:"The microphone, speech-to-text and the island run in their own threads, so you can keep talking while it works."}
+  },
+  es: {
+    comp:`flowchart TB
+  subgraph PC["Tu PC con Windows"]
+    MIC([Micrófono]) --> VAD[Detector de voz]
+    VAD --> STT[Whisper · OpenVINO<br/>GPU o CPU]
+    STT --> R{Router local}
+    R -- orden conocida --> F[Vía rápida · 0 tokens]
+    R -- pregunta --> W[Búsqueda web]
+    R -- necesita pensar --> B[Cerebro · cerebro.py]
+    B <--> T[Herramientas pc · MCP]
+    T --> A[Acciones en Windows]
+    F --> A
+    A --> U[(UI Automation<br/>mapa de pantalla)]
+    U --> B
+    A --> S([Tus programas])
+    I[La isla]
+  end
+  B <-. texto + mapa .-> C[(Claude · Agent SDK)]
+  STT -. texto en vivo .-> I
+  B -. respuesta corta .-> I`,
+    sec:`sequenceDiagram
+  actor Tú
+  participant V as Voz
+  participant R as Router
+  participant C as Claude
+  participant P as Herramientas pc
+  participant W as Windows
+  Tú->>V: "archiva este correo"
+  V-->>Tú: texto en vivo en la isla
+  V->>R: texto final (~0,7 s)
+  R->>C: texto + mapa numerado
+  C->>P: clic(#14)
+  P->>W: ¿#14 sigue siendo "Archivar"?
+  W-->>P: sí
+  P->>W: clic con el ratón visible
+  C-->>Tú: "Listo" (~1,3 s en total)`,
+    flujo:`flowchart TD
+  A[Texto final] --> B{"¿para?"}
+  B -- sí --> S[Cancela todo]
+  B -- no --> C{"¿Regla conocida?"}
+  C -- sí --> F[En local · 0 tokens]
+  C -- no --> D{"¿Pregunta general?"}
+  D -- sí --> G[Búsqueda web · 0 tokens]
+  D -- no --> E[Claude + mapa de pantalla]
+  E --> H{"¿Seguro del objetivo?"}
+  H -- sí --> I[Comprueba y hace clic]
+  H -- no --> J["Señala y pregunta: ¿Este?"]`,
+    hilos:`flowchart LR
+  subgraph main["python main.py"]
+    L[bucle asyncio · cola de órdenes]
+    T1[hilo del micrófono]
+    T2[voz a texto<br/>uno a la vez en la GPU]
+    T3[hilo de la isla Tk]
+  end
+  T1 --> T2 --> L
+  L --> T3
+  L <--> SDK[proceso Claude Code · Agent SDK]
+  SDK <--> MCP[servidor MCP 'pc' en el proceso]
+  MCP --> L`,
+    desc:{vista:"Lo oscuro es la única vía que usa la nube. Oír, decidir lo simple, leer la pantalla y hacer clic corre en tu PC.",
+      comp:"Cada caja es un módulo de Python. Solo el cerebro habla con Claude, y solo puede usar las herramientas pc: ni terminal ni archivos.",
+      sec:"Una orden que necesita a Claude: un viaje con el mapa numerado de la pantalla y un clic comprobado.",
+      flujo:"La mayoría de las órdenes nunca llegan a la IA. Las preguntas del mundo son una búsqueda web; las de la pantalla van a Claude.",
+      hilos:"El micrófono, la voz a texto y la isla tienen hilos propios: puedes seguir hablando mientras trabaja."}
+  }
+};
+
+const guardado = (() => { try { return localStorage.getItem("grabless-lang"); } catch { return null; } })();
+let idioma = new URLSearchParams(location.search).get("lang")
+  || guardado
+  || (navigator.language || "en").slice(0, 2);
+if (!T[idioma]) idioma = "en";
+let vista = "vista", mermaid = null;
+
+async function dibujar() {
+  const lienzo = document.getElementById("lienzo");
+  document.getElementById("desc").textContent = M[idioma].desc[vista];
+  if (vista === "vista") { lienzo.innerHTML = `<img src="diagrama_${idioma}.svg" alt="">`; return; }
+  lienzo.innerHTML = `<div class="mermaid">…</div>`;
+  try {
+    mermaid ??= (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default;
+    mermaid.initialize({ startOnLoad: false, theme: "base", fontFamily: "Segoe UI, system-ui, sans-serif",
+      themeVariables: { primaryColor: "#f6f8fa", primaryBorderColor: "#3d4450", lineColor: "#3d4450",
+        primaryTextColor: "#14171c", clusterBkg: "#ffffff", clusterBorder: "#d6dbe1", fontSize: "15px" } });
+    const { svg } = await mermaid.render("m" + Date.now(), M[idioma][vista]);
+    lienzo.firstChild.innerHTML = svg;
+  } catch (e) {
+    lienzo.firstChild.innerHTML = `<pre>${M[idioma][vista]}</pre>`;
+  }
+}
+
+function aplicar(l) {
+  idioma = l;
+  try { localStorage.setItem("grabless-lang", l); } catch {}
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(e => { const v = T[l][e.dataset.i]; if (v) e.innerHTML = v; });
+  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  const v = document.getElementById("video"), suf = l === "es" ? "" : "_en";
+  if (!v.currentSrc.endsWith(`demo${suf}.mp4`)) {
+    v.poster = `demo${suf}_portada.jpg`; v.querySelector("source").src = `demo${suf}.mp4`; v.load();
+  }
+  document.title = l === "es" ? "Grabless · Habla. Tu PC lo hace." : "Grabless · Talk. Your PC does it.";
+  dibujar();
+}
+
+document.querySelectorAll(".idioma button").forEach(b => b.onclick = () => aplicar(b.dataset.l));
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  vista = b.dataset.d;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  dibujar();
+});
+aplicar(idioma);
+</script>
+</body>
+</html>

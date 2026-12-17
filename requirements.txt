@@ -1,0 +1,12 @@
+# Núcleo (Windows 10/11, Python 3.11+)
+claude-agent-sdk>=0.2      # cerebro: usa tu propia sesión de Claude Code o ANTHROPIC_API_KEY
+openvino-genai>=2026.0     # voz a texto local (Whisper) en GPU Intel o CPU
+huggingface_hub>=0.30      # descarga el modelo de voz la primera vez
+sounddevice>=0.5
+webrtcvad-wheels>=2.0
+numpy>=2.0
+uiautomation>=2.0          # leer la pantalla sin gastar tokens
+pywin32>=306
+comtypes>=1.4
+pillow>=10.0
+psutil>=5.9

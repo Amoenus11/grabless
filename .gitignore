@@ -1,0 +1,18 @@
+# Datos personales y locales: NUNCA se suben
+logs/
+conocimiento/
+perfiles/
+modelos/
+config_local.py
+*.wav
+*.jpg
+*.png
+*.jsonl
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Herramientas de desarrollo
+herramientas/salida/
+*.exe

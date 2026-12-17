@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="1 · HEAR 2 · DECIDE 3 · ACT">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d4450"/></marker>
+<marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8743b"/></marker>
+</defs>
+<rect width="1200" height="830" rx="28" fill="#ffffff"/>
+<g font-family="Segoe UI, Inter, system-ui, sans-serif" fill="#1d2129">
+<text x="50" y="48" font-size="15" font-weight="700" fill="#2f81f7">1 · HEAR</text>
+<text x="420" y="48" font-size="15" font-weight="700" fill="#2f81f7">2 · DECIDE</text>
+<text x="860" y="48" font-size="15" font-weight="700" fill="#2f81f7">3 · ACT</text>
+<line x1="370" y1="30" x2="370" y2="560" stroke="#e3e6eb"/>
+<line x1="800" y1="30" x2="800" y2="560" stroke="#e3e6eb"/>
+
+<rect x="50" y="70" width="270" height="60" rx="14" fill="#f6f8fa" stroke="#d6dbe1"/>
+<text x="185" y="97" text-anchor="middle" font-size="15" font-weight="600">Microphone</text>
+<text x="185" y="116" text-anchor="middle" font-size="12" fill="#5b6472">you talk without stopping</text>
+<line x1="185" y1="130" x2="185" y2="164" stroke="#3d4450" marker-end="url(#a)"/>
+<rect x="50" y="166" width="270" height="60" rx="14" fill="#f6f8fa" stroke="#d6dbe1"/>
+<text x="185" y="193" text-anchor="middle" font-size="15" font-weight="600">Voice detector</text>
+<text x="185" y="212" text-anchor="middle" font-size="12" fill="#5b6472">splits phrases · ignores noise</text>
+<line x1="185" y1="226" x2="185" y2="260" stroke="#3d4450" marker-end="url(#a)"/>
+<rect x="50" y="262" width="270" height="104" rx="14" fill="#eef5ff" stroke="#58a6ff" stroke-width="2"/>
+<text x="185" y="290" text-anchor="middle" font-size="15" font-weight="600">Whisper on your PC</text>
+<text x="185" y="310" text-anchor="middle" font-size="12" fill="#5b6472">Intel GPU or CPU · offline</text>
+<text x="185" y="334" text-anchor="middle" font-size="12">turbo → live text</text>
+<text x="185" y="352" text-anchor="middle" font-size="12">large-v3 → final text</text>
+<line x1="185" y1="366" x2="185" y2="420" stroke="#3d4450" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<text x="195" y="398" font-size="12" fill="#5b6472">fixes itself as you speak</text>
+<rect x="50" y="422" width="270" height="110" rx="40" fill="#111111"/>
+<circle cx="86" cy="452" r="6" fill="#3fb950"/>
+<text x="185" y="457" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">The island</text>
+<text x="185" y="479" text-anchor="middle" font-size="12" fill="#c9d1d9">what it heard · short reply</text>
+<text x="185" y="497" text-anchor="middle" font-size="12" fill="#c9d1d9">steps and status</text>
+<text x="185" y="517" text-anchor="middle" font-size="12" fill="#58a6ff">mute · stop · quit</text>
+
+<line x1="320" y1="314" x2="418" y2="314" stroke="#3d4450" stroke-width="2" marker-end="url(#a)"/>
+<text x="330" y="304" font-size="12" fill="#5b6472">phrase</text>
+
+<rect x="420" y="262" width="320" height="104" rx="14" fill="#ffffff" stroke="#3d4450" stroke-width="2"/>
+<text x="580" y="292" text-anchor="middle" font-size="15" font-weight="600">Local router</text>
+<text x="580" y="314" text-anchor="middle" font-size="12" fill="#5b6472">Python rules · ~1 ms · 0 tokens</text>
+<text x="580" y="334" text-anchor="middle" font-size="12" fill="#5b6472">fixes misheard words</text>
+<text x="580" y="352" text-anchor="middle" font-size="12" fill="#5b6472">“stop” halts everything</text>
+
+<line x1="580" y1="262" x2="580" y2="182" stroke="#3d4450" stroke-width="2" marker-end="url(#a)"/>
+<text x="590" y="228" font-size="12" fill="#5b6472">known command</text>
+<rect x="420" y="80" width="320" height="100" rx="14" fill="#e9f8ee" stroke="#3fb950" stroke-width="2"/>
+<text x="580" y="110" text-anchor="middle" font-size="15" font-weight="600" fill="#116329">Fast lane</text>
+<text x="580" y="132" text-anchor="middle" font-size="12" fill="#116329">open, scroll, tabs, shortcuts,</text>
+<text x="580" y="150" text-anchor="middle" font-size="12" fill="#116329">click by name, web search</text>
+<text x="580" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#116329">0 tokens · ~0.2 s</text>
+
+<line x1="580" y1="366" x2="580" y2="420" stroke="#e8743b" stroke-width="2" marker-end="url(#n)"/>
+<text x="590" y="398" font-size="12" fill="#5b6472">needs thinking</text>
+<rect x="420" y="422" width="320" height="110" rx="14" fill="#111111"/>
+<text x="580" y="452" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Claude (Agent SDK)</text>
+<text x="580" y="474" text-anchor="middle" font-size="12" fill="#c9d1d9">your Claude account or an API key</text>
+<text x="580" y="492" text-anchor="middle" font-size="12" fill="#c9d1d9">no terminal, no files</text>
+<text x="580" y="514" text-anchor="middle" font-size="12" font-weight="600" fill="#f0a36b">the only place tokens are spent</text>
+
+<rect x="860" y="80" width="300" height="100" rx="14" fill="#f6f8fa" stroke="#d6dbe1"/>
+<text x="1010" y="112" text-anchor="middle" font-size="15" font-weight="600">Your apps</text>
+<text x="1010" y="134" text-anchor="middle" font-size="12" fill="#5b6472">browser, apps, games</text>
+<text x="1010" y="152" text-anchor="middle" font-size="12" fill="#5b6472">you see the mouse move</text>
+
+<rect x="860" y="250" width="300" height="130" rx="14" fill="#ffffff" stroke="#3d4450" stroke-width="2"/>
+<text x="1010" y="280" text-anchor="middle" font-size="15" font-weight="600">Windows actions</text>
+<text x="1010" y="304" text-anchor="middle" font-size="12" fill="#5b6472">UI Automation: real buttons</text>
+<text x="1010" y="324" text-anchor="middle" font-size="12" fill="#5b6472">visible mouse · keyboard · shortcuts</text>
+<text x="1010" y="344" text-anchor="middle" font-size="12" fill="#5b6472">checks before every click</text>
+<text x="1010" y="364" text-anchor="middle" font-size="12" fill="#5b6472">safety blocks in code</text>
+<line x1="1010" y1="250" x2="1010" y2="182" stroke="#3d4450" stroke-width="2" marker-end="url(#a)"/>
+<text x="1020" y="222" font-size="12" fill="#5b6472">click / keys</text>
+
+<path d="M740 130 H800 Q820 130 820 150 V290 Q820 300 830 300 H858" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#a)"/>
+<text x="752" y="120" font-size="12" fill="#5b6472">direct</text>
+
+<rect x="860" y="422" width="300" height="110" rx="14" fill="#fff6ef" stroke="#e8743b" stroke-width="2"/>
+<text x="1010" y="452" text-anchor="middle" font-size="15" font-weight="600">“pc” tools (MCP)</text>
+<text x="1010" y="474" text-anchor="middle" font-size="12" fill="#5b6472">map · click · type · keys</text>
+<text x="1010" y="492" text-anchor="middle" font-size="12" fill="#5b6472">search · point and ask</text>
+<line x1="740" y1="477" x2="858" y2="477" stroke="#e8743b" stroke-width="2" marker-end="url(#n)"/>
+<text x="752" y="467" font-size="12" fill="#5b6472">asks</text>
+<line x1="1010" y1="422" x2="1010" y2="382" stroke="#3d4450" stroke-width="2" marker-end="url(#a)"/>
+<text x="1020" y="408" font-size="12" fill="#5b6472">runs</text>
+
+<rect x="40" y="596" width="830" height="170" rx="18" fill="#f6f8fa"/>
+<text x="60" y="624" font-size="14" font-weight="700" fill="#2f81f7">UNDERSTANDING THE SCREEN · no tokens</text>
+<rect x="60" y="640" width="250" height="110" rx="14" fill="#ffffff" stroke="#d6dbe1"/>
+<text x="185" y="668" text-anchor="middle" font-size="14" font-weight="600">Screen map</text>
+<text x="185" y="690" text-anchor="middle" font-size="12" fill="#5b6472">every button numbered</text>
+<text x="185" y="708" text-anchor="middle" font-size="12" fill="#5b6472">with its area: toolbar, panel,</text>
+<text x="185" y="726" text-anchor="middle" font-size="12" fill="#5b6472">content, dialog</text>
+<rect x="330" y="640" width="250" height="110" rx="14" fill="#ffffff" stroke="#d6dbe1"/>
+<text x="455" y="668" text-anchor="middle" font-size="14" font-weight="600">Effect memory</text>
+<text x="455" y="690" text-anchor="middle" font-size="12" fill="#5b6472">learns what each click does</text>
+<text x="455" y="708" text-anchor="middle" font-size="12" fill="#5b6472">“Pull requests → /pulls”</text>
+<text x="455" y="726" text-anchor="middle" font-size="12" fill="#5b6472">knows before clicking</text>
+<rect x="600" y="640" width="250" height="110" rx="14" fill="#ffffff" stroke="#d6dbe1"/>
+<text x="725" y="668" text-anchor="middle" font-size="14" font-weight="600">Page card</text>
+<text x="725" y="690" text-anchor="middle" font-size="12" fill="#5b6472">what it is for, its jargon</text>
+<text x="725" y="708" text-anchor="middle" font-size="12" fill="#5b6472">once per kind of page</text>
+<text x="725" y="726" text-anchor="middle" font-size="12" fill="#5b6472">then reused for free</text>
+<path d="M580 596 V534" fill="none" stroke="#3d4450" stroke-width="2" marker-end="url(#a)"/>
+<text x="590" y="572" font-size="12" fill="#5b6472">context to decide</text>
+<path d="M1100 380 Q1180 380 1180 470 V590 Q1180 610 1160 610 H872" fill="none" stroke="#3d4450" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<text x="1080" y="602" font-size="12" fill="#5b6472">learns</text>
+
+<rect x="900" y="630" width="260" height="120" rx="14" fill="#ffffff" stroke="#d6dbe1"/>
+<text x="1030" y="660" text-anchor="middle" font-size="14" font-weight="600">Logs (optional)</text>
+<text x="1030" y="682" text-anchor="middle" font-size="12" fill="#5b6472">route, time and tokens</text>
+<text x="1030" y="700" text-anchor="middle" font-size="12" fill="#5b6472">only on your PC</text>
+<text x="1030" y="718" text-anchor="middle" font-size="12" fill="#5b6472">“review” → fixes</text>
+
+<text x="600" y="800" text-anchor="middle" font-size="13" fill="#5b6472">The dark path is the only one that uses the cloud (Claude). Everything else runs on your PC.</text>
+</g>
+</svg>
