@@ -16,3 +16,9 @@ venv/
 # Herramientas de desarrollo
 herramientas/salida/
 *.exe
+
+# Recursos públicos de la web y el README
+!docs/*.png
+!docs/*.jpg
+!docs/*.ico
+!docs/*.mp4
