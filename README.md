@@ -101,7 +101,7 @@ flowchart TD
   D -- no --> E[Claude + screen map]
   E --> H{Sure about the target?}
   H -- yes --> I[Check and click]
-  H -- no --> J[Point and ask "This one?"]
+  H -- no --> J["Point and ask “This one?”"]
 ```
 
 ### Threads and processes
