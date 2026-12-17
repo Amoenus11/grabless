@@ -22,3 +22,7 @@ herramientas/salida/
 !docs/*.jpg
 !docs/*.ico
 !docs/*.mp4
+
+# Borradores del vídeo demo y voces generadas
+borradores/
+herramientas/.voces/
