@@ -92,7 +92,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  A[Final text] --> B{"stop" / "para"?}
+  A[Final text] --> B{"stop / para?"}
   B -- yes --> S[Cancel everything]
   B -- no --> C{Known rule?<br/>open, scroll, tabs, keys}
   C -- yes --> F[Run locally · 0 tokens]
